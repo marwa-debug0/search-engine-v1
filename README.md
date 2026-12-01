@@ -19,6 +19,7 @@ The goal is to understand and implement the fundamental components of an informa
 - Catch2 (testing)
 - Snowball libstemmer (English Porter2 stemming)
 - Snowball English stopword list
+- RapidCheck (property-based testing)
 
 ## Architecture
 
@@ -96,3 +97,7 @@ The engine supports ranked document retrieval using TF-IDF weighting and cosine 
 - Results are sorted by descending score, with document ID as the ascending tie-breaker.
 
 The `TfidfScorer` accepts preprocessed query terms. Query preprocessing is handled by the query layer.
+
+### Property-Based Testing
+
+The project uses RapidCheck alongside Catch2 to test general algorithmic properties with randomly generated inputs.

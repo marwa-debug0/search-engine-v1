@@ -220,3 +220,11 @@ This prevents invalid manually constructed ASTs from causing undefined behavior 
 - Top-k results are maintained using a min-heap.
 - Equal scores are resolved by ascending document ID.
 - TfidfScorer accepts preprocessed query terms; query preprocessing belongs to the query layer.
+
+
+## Property-Based Testing
+
+- RapidCheck is used alongside Catch2 for property-based testing.
+- Catch2 remains the main test runner.
+- RapidCheck generates randomized inputs and checks general invariants.
+- Existing example-based tests are retained as regression tests.

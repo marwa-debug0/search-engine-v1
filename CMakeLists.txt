@@ -59,9 +59,22 @@ target_link_libraries(search_engine_v0 PRIVATE ${SNOWBALL_LIBRARY})
 target_include_directories(search_engine_tests PRIVATE engine/include)
 target_link_libraries(search_engine_tests PRIVATE ${SNOWBALL_LIBRARY})
 
+target_link_libraries(search_engine_tests PRIVATE rapidcheck)
+
 include(CTest)
 include(Catch)
 catch_discover_tests(
     search_engine_tests
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 )
+
+# Added RapidCheck for testing
+include(FetchContent)
+
+FetchContent_Declare(
+    rapidcheck
+    GIT_REPOSITORY https://github.com/emil-e/rapidcheck.git
+    GIT_TAG master
+)
+
+FetchContent_MakeAvailable(rapidcheck)
