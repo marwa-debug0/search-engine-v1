@@ -109,3 +109,11 @@ Property tests cover:
 - TF-IDF retrieval: score validity, result ordering, top-k limits and deterministic results.
 
 Existing example-based tests are retained to verify specific expected behaviors and prevent regressions.
+
+
+### JSONL loading
+
+- JSONL document loading using nlohmann/json
+- Interactive command-line search interface
+- Combined Boolean filtering and TF-IDF ranking
+- Search results displaying document titles, URLs, and relevance scores

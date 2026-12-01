@@ -230,3 +230,13 @@ This prevents invalid manually constructed ASTs from causing undefined behavior 
 - Posting-list inputs are normalized into sorted, unique document IDs before testing.
 - Boolean and TF-IDF properties use controlled document collections to verify their invariants.
 - Property tests complement example-based tests; they do not replace them.
+
+
+## JSONL Loading and CLI
+
+- Use nlohmann/json for parsing JSONL documents.
+- Map JSON fields `id`, `title`, `text`, and `url` to the Document structure.
+- Use Boolean retrieval to determine eligible documents when logical operators are present.
+- Apply TF-IDF ranking to the eligible documents.
+- Ordinary queries use ranked retrieval without Boolean filtering.
+- BM25 and title weighting are deferred to a later milestone.

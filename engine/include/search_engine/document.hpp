@@ -6,4 +6,5 @@ struct Document {
     int id;
     std::string title;
     std::string content;
+    std::string url;
 };

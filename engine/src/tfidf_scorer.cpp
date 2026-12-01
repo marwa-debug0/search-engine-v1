@@ -5,16 +5,32 @@
 #include <cmath>
 #include <queue>
 #include <unordered_map>
+#include <unordered_set>
 
 TfidfScorer::TfidfScorer(const InvertedIndex &index)
     : index_(index) {}
 
 std::vector<SearchResult> TfidfScorer::search(
     const std::vector<std::string> &processed_query_terms,
-    std::size_t top_k
+    std::size_t top_k,
+    const std::vector<int> *candidate_ids
 ) {
     if (top_k == 0 || processed_query_terms.empty()) {
         return {};
+    }
+
+    if (candidate_ids != nullptr && candidate_ids->empty()) {
+        return {};
+    }
+
+    // Convert candidates to a set for efficient membership checks.
+    std::unordered_set<int> allowed_documents;
+
+    if (candidate_ids != nullptr) {
+        allowed_documents.insert(
+            candidate_ids->begin(),
+            candidate_ids->end()
+        );
     }
 
     const double total_documents =
@@ -31,7 +47,7 @@ std::vector<SearchResult> TfidfScorer::search(
         ++query_frequencies[term];
     }
 
-    // Calculate document vector norms.
+    // Calculate document vector norms across the entire collection.
     std::unordered_map<int, double> document_norms;
 
     for (const auto &[term, postings] : index_.get_index()) {
@@ -100,6 +116,7 @@ std::vector<SearchResult> TfidfScorer::search(
             if (a.score != b.score) {
                 return a.score > b.score;
             }
+
             // For equal scores, the larger ID is the worse result.
             return a.document_id < b.document_id;
         }
@@ -114,6 +131,12 @@ std::vector<SearchResult> TfidfScorer::search(
     const double query_norm = std::sqrt(query_norm_squared);
 
     for (const auto &[document_id, dot_product] : dot_products) {
+        // Skip documents outside the candidate set.
+        if (candidate_ids != nullptr &&
+            allowed_documents.find(document_id) == allowed_documents.end()) {
+            continue;
+        }
+
         const double document_norm =
             std::sqrt(document_norms.at(document_id));
 
@@ -142,6 +165,7 @@ std::vector<SearchResult> TfidfScorer::search(
             if (a.score != b.score) {
                 return a.score > b.score;
             }
+
             return a.document_id < b.document_id;
         }
     );

@@ -10,3 +10,6 @@ cmake-build-*/
 
 # IDE
 .idea/
+
+# wiki
+./wiki.jsonl

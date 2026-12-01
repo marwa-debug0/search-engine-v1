@@ -15,9 +15,10 @@ public:
     explicit TfidfScorer(const InvertedIndex &index);
 
     std::vector<SearchResult> search(
-        const std::vector<std::string> &processed_query_terms,
-        std::size_t top_k
-    );
+    const std::vector<std::string> &processed_query_terms,
+    std::size_t top_k,
+    const std::vector<int> *candidate_ids = nullptr
+);
 
 private:
     const InvertedIndex &index_;

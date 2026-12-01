@@ -17,12 +17,15 @@ add_executable(search_engine_v0 engine/src/main.cpp
     engine/src/boolean_query_executor.cpp
     engine/src/query_engine.cpp
     engine/src/tfidf_scorer.cpp
+    engine/src/jsonl_loader.cpp
 )
 
 
 find_package(Catch2 3 REQUIRED)
 add_executable(search_engine_tests
-    tests/test_main.cpp
+    #tests/test_main.cpp
+    tests/test_properties.cpp
+    tests/test_jsonl_loader.cpp
     engine/src/tokenizer.cpp
     engine/src/stemmer.cpp
     engine/src/text_processor.cpp
@@ -34,6 +37,7 @@ add_executable(search_engine_tests
     engine/src/boolean_query_executor.cpp
     engine/src/query_engine.cpp
     engine/src/tfidf_scorer.cpp
+    engine/src/jsonl_loader.cpp
 )
 
 find_path(SNOWBALL_INCLUDE_DIR
@@ -49,6 +53,8 @@ find_library(SNOWBALL_LIBRARY
 if(NOT SNOWBALL_INCLUDE_DIR OR NOT SNOWBALL_LIBRARY)
     message(FATAL_ERROR "Snowball library not found")
 endif()
+
+target_include_directories(search_engine_v0 PRIVATE engine/include)
 
 target_link_libraries(search_engine_tests PRIVATE Catch2::Catch2WithMain)
 target_include_directories(search_engine_tests PRIVATE engine/include)
@@ -78,3 +84,16 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(rapidcheck)
+
+
+# Find nlohmann_json
+find_package(nlohmann_json 3.11 REQUIRED)
+target_link_libraries(search_engine_v0 PRIVATE
+    ${SNOWBALL_LIBRARY}
+    nlohmann_json::nlohmann_json
+)
+
+target_link_libraries(search_engine_tests PRIVATE
+    ${SNOWBALL_LIBRARY}
+    nlohmann_json::nlohmann_json
+)
