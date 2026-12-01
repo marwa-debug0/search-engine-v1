@@ -221,10 +221,12 @@ This prevents invalid manually constructed ASTs from causing undefined behavior 
 - Equal scores are resolved by ascending document ID.
 - TfidfScorer accepts preprocessed query terms; query preprocessing belongs to the query layer.
 
-
 ## Property-Based Testing
 
 - RapidCheck is used alongside Catch2 for property-based testing.
 - Catch2 remains the main test runner.
 - RapidCheck generates randomized inputs and checks general invariants.
 - Existing example-based tests are retained as regression tests.
+- Posting-list inputs are normalized into sorted, unique document IDs before testing.
+- Boolean and TF-IDF properties use controlled document collections to verify their invariants.
+- Property tests complement example-based tests; they do not replace them.

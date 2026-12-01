@@ -100,4 +100,12 @@ The `TfidfScorer` accepts preprocessed query terms. Query preprocessing is handl
 
 ### Property-Based Testing
 
-The project uses RapidCheck alongside Catch2 to test general algorithmic properties with randomly generated inputs.
+The project uses RapidCheck alongside Catch2 to verify general algorithmic properties using randomly generated inputs.
+
+Property tests cover:
+
+- Posting list operations: commutativity, identity and difference invariants.
+- Boolean queries: commutativity, idempotence and double negation.
+- TF-IDF retrieval: score validity, result ordering, top-k limits and deterministic results.
+
+Existing example-based tests are retained to verify specific expected behaviors and prevent regressions.
