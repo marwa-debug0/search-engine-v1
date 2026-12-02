@@ -240,3 +240,11 @@ This prevents invalid manually constructed ASTs from causing undefined behavior 
 - Apply TF-IDF ranking to the eligible documents.
 - Ordinary queries use ranked retrieval without Boolean filtering.
 - BM25 and title weighting are deferred to a later milestone.
+
+### CPU Profiling
+
+- Used macOS `sample` to profile the optimized `RelWithDebInfo` build.
+- Initial profiling identified document norm accumulation through `unordered_map` operations and IDF logarithm calculations as notable areas of CPU activity in `TfidfScorer::search()`.
+- Document norms are currently recalculated for every search. Caching them is a potential future optimization.
+- The initial profile included substantial terminal-input waiting time, so its observations are preliminary.
+- No optimization was applied during this task.

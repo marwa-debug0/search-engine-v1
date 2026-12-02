@@ -1,0 +1,215 @@
+Analysis of sampling search_engine_v0 (pid 34626) every 1 millisecond
+Process:         search_engine_v0 [34626]
+Path:            /Users/USER/Desktop/*/search_engine_v0
+Load Address:    0x102f3c000
+Identifier:      search_engine_v0
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [960]
+Target Type:     live task
+
+Date/Time:       2026-12-02 14:58:38.092 +0000
+Launch Time:     2026-12-02 14:58:06.058 +0000
+OS Version:      macOS 15.5 (24F74)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         181.1M
+Physical footprint (peak):  182.0M
+Idle exit:                  untracked
+----
+
+Call graph:
+    25787 Thread_1155334   DispatchQueue_1: com.apple.main-thread  (serial)
+      25787 start  (in dyld) + 6076  [0x19f1a6b98]
+        24082 main  (in search_engine_v0) + 620  [0x102f3d0f4]  main.cpp:51
+        + 24082 std::getline[abi:ne190102]<char>(std::basic_istream<char>&, std::basic_string<char>&, char)  (in search_engine_v0) + 164  [0x102f3e54c]  istream:1263
+        +   24082 std::__stdinbuf<char>::__getchar(bool)  (in libc++.1.dylib) + 108  [0x19f48ccb4]
+        +     24082 getc  (in libsystem_c.dylib) + 72  [0x19f409b24]
+        +       24082 __srget  (in libsystem_c.dylib) + 24  [0x19f3fbbc0]
+        +         24082 __srefill1  (in libsystem_c.dylib) + 36  [0x19f3e2b14]
+        +           24082 _sread  (in libsystem_c.dylib) + 32  [0x19f3e2b80]
+        +             24082 __sread  (in libsystem_c.dylib) + 24  [0x19f405bd4]
+        +               24082 __read_nocancel  (in libsystem_kernel.dylib) + 8  [0x19f506b6c]
+        1698 main  (in search_engine_v0) + 1216  [0x102f3d348]  main.cpp:100
+        + 1008 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 456  [0x102f43724]  tfidf_scorer.cpp:65
+        + ! 661 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 160,148,...  [0x102f441b0,0x102f441a4,...]  __hash_table:1515
+        + ! 125 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 92,52,...  [0x102f4416c,0x102f44144,...]  __hash_table:1511
+        + ! 79 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 128  [0x102f44190]  __hash_table:1517
+        + ! 42 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 32  [0x102f44130]  __hash_table:1506
+        + ! 41 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 100,104  [0x102f44174,0x102f44178]  __hash_table:1512
+        + ! 24 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 112,140,...  [0x102f44180,0x102f4419c,...]  __hash_table:0
+        + ! 17 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 192  [0x102f441d0]  __hash_table:1514
+        + ! 9 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 12,0  [0x102f4411c,0x102f44110]  __hash_table:1504
+        + ! 3 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 208  [0x102f441e0]  __hash_table:1523
+        + ! : 3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x19f5003f8]
+        + ! :   2 szone_malloc_should_clear  (in libsystem_malloc.dylib) + 84  [0x19f347be8]
+        + ! :   | 1 tiny_malloc_should_clear  (in libsystem_malloc.dylib) + 52  [0x19f348ce8]
+        + ! :   | + 1 rack_get_thread_index  (in libsystem_malloc.dylib) + 20  [0x19f3627dc]
+        + ! :   | 1 tiny_malloc_should_clear  (in libsystem_malloc.dylib) + 324  [0x19f348df8]
+        + ! :   1 szone_malloc_should_clear  (in libsystem_malloc.dylib) + 280  [0x19f347cac]
+        + ! 3 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 376  [0x102f44288]  __hash_table:1525
+        + ! : 3 <deduplicated_symbol>  (in search_engine_v0) + 72,252,...  [0x102f3e088,0x102f3e13c,...]
+        + ! 2 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 28  [0x102f4412c]  __hash_table:1505
+        + ! 2 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 200  [0x102f441d8]  __hash_table:1523
+        + 499 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 468  [0x102f43730]  tfidf_scorer.cpp:61
+        + ! 402 log  (in libsystem_m.dylib) + 144,188,...  [0x1ad6e3210,0x1ad6e323c,...]
+        + ! 29 DYLD-STUB$$log  (in search_engine_v0) + 4,0  [0x102f768e4,0x102f768e0]
+        + ! 26 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 500  [0x102f43750]  tfidf_scorer.cpp:59
+        + ! 17 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 424  [0x102f43704]  tfidf_scorer.cpp:61
+        + ! 15 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 484,476  [0x102f43740,0x102f43738]  tfidf_scorer.cpp:65
+        + ! 8 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 376  [0x102f436d4]  tfidf_scorer.cpp:53
+        + ! 2 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 384  [0x102f436dc]  tfidf_scorer.cpp:54
+        + 64 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 680,672,...  [0x102f443b8,0x102f443b0,...]  __hash_table:1551
+        + 57 log  (in libsystem_m.dylib) + 244,184  [0x1ad6e3274,0x1ad6e3238]
+        + 35 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 200  [0x102f43624]  tfidf_scorer.cpp:37
+        + ! 26 InvertedIndex::get_all_document_ids() const  (in search_engine_v0) + 52,108,...  [0x102f40d70,0x102f40da8,...]  inverted_index.cpp:47
+        + ! 9 InvertedIndex::get_all_document_ids() const  (in search_engine_v0) + 152  [0x102f40dd4]  inverted_index.cpp:52
+        + !   9 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     8 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | 7 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | + 7 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   4 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   ! 3 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   ! : 2 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   ! : | 1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 316  [0x19f45be54]
+        + !     | +   ! : | + 1 std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib) + 132  [0x19f46053c]
+        + !     | +   ! : | 1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   ! : |   1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   ! : |     1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        + !     | +   ! : |       1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 740  [0x19f45bffc]
+        + !     | +   ! : 1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 744  [0x19f45c000]
+        + !     | +   ! 1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 756  [0x19f45c00c]
+        + !     | +   2 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 316  [0x19f45be54]
+        + !     | +   ! 2 std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib) + 120,132  [0x19f460530,0x19f46053c]
+        + !     | +   1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 172  [0x19f45bdc4]
+        + !     | 1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 316  [0x19f45be54]
+        + !     |   1 std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib) + 120  [0x19f460530]
+        + !     1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 316  [0x19f45be54]
+        + !       1 std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib) + 120  [0x19f460530]
+        + 15 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 412  [0x102f436f8]  tfidf_scorer.cpp:57
+        + ! 11 log  (in libsystem_m.dylib) + 120,144,...  [0x1ad6e31f8,0x1ad6e3210,...]
+        + ! 4 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 424  [0x102f43704]  tfidf_scorer.cpp:61
+        + 7 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 792  [0x102f43874]  tfidf_scorer.cpp:174
+        + ! 5 free_tiny  (in libsystem_malloc.dylib) + 460  [0x19f34b99c]
+        + ! : 4 tiny_free_no_lock  (in libsystem_malloc.dylib) + 236,344,...  [0x19f34bc08,0x19f34bc74,...]
+        + ! : 1 tiny_free_no_lock  (in libsystem_malloc.dylib) + 416  [0x19f34bcbc]
+        + ! :   1 tiny_free_list_add_ptr  (in libsystem_malloc.dylib) + 212  [0x19f34c410]
+        + ! 1 free_tiny  (in libsystem_malloc.dylib) + 136  [0x19f34b858]
+        + ! : 1 DYLD-STUB$$_platform_memset  (in libsystem_malloc.dylib) + 12  [0x19f381974]
+        + ! 1 free_tiny  (in libsystem_malloc.dylib) + 152  [0x19f34b868]
+        + 4 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 856  [0x102f438b4]  tfidf_scorer.cpp:174
+        + ! 3 free_tiny  (in libsystem_malloc.dylib) + 460  [0x19f34b99c]
+        + ! : 2 tiny_free_no_lock  (in libsystem_malloc.dylib) + 120,708  [0x19f34bb94,0x19f34bde0]
+        + ! : 1 tiny_free_no_lock  (in libsystem_malloc.dylib) + 416  [0x19f34bcbc]
+        + ! :   1 tiny_free_list_add_ptr  (in libsystem_malloc.dylib) + 516  [0x19f34c540]
+        + ! 1 _free  (in libsystem_malloc.dylib) + 24  [0x19f379c2c]
+        + 3 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 672  [0x102f437fc]  tfidf_scorer.cpp:101
+        + ! 2 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 208  [0x102f441e0]  __hash_table:1523
+        + ! : 2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x19f5003f8]
+        + ! :   1 szone_malloc_should_clear  (in libsystem_malloc.dylib) + 84  [0x19f347be8]
+        + ! :   | 1 tiny_malloc_should_clear  (in libsystem_malloc.dylib) + 108  [0x19f348d20]
+        + ! :   1 tiny_malloc_should_clear  (in libsystem_malloc.dylib) + 460  [0x19f348e80]
+        + ! 1 std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0) + 192  [0x102f441d0]  __hash_table:1514
+        + 2 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 1612  [0x102f43ba8]  tfidf_scorer.cpp:146
+        + ! 1 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 1204  [0x102f43a10]  tfidf_scorer.cpp:136
+        + ! 1 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 1340  [0x102f43a98]  tfidf_scorer.cpp:141
+        + 2 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 752  [0x102f4384c]  tfidf_scorer.cpp:174
+        + ! 2 free_tiny  (in libsystem_malloc.dylib) + 460  [0x19f34b99c]
+        + !   1 tiny_free_list_remove_ptr  (in libsystem_malloc.dylib) + 328  [0x19f34c6d8]
+        + !   1 tiny_free_no_lock  (in libsystem_malloc.dylib) + 352  [0x19f34bc7c]
+        + 2 TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0) + 144  [0x102f435ec]  tfidf_scorer.cpp:30
+        +   2 std::__hash_table<int>::__emplace_unique_key_args<int, int const&>(int const&, int const&)  (in search_engine_v0) + 208  [0x102f418e8]  __hash_table:1523
+        +     2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x19f5003f8]
+        +       2 szone_malloc_should_clear  (in libsystem_malloc.dylib) + 84  [0x19f347be8]
+        +         2 tiny_malloc_should_clear  (in libsystem_malloc.dylib) + 272  [0x19f348dc4]
+        +           2 tiny_malloc_from_free_list  (in libsystem_malloc.dylib) + 772,1144  [0x19f349828,0x19f34999c]
+        5 main  (in search_engine_v0) + 1160  [0x102f3d310]  main.cpp:97
+        + 4 InvertedIndex::get_all_document_ids() const  (in search_engine_v0) + 52  [0x102f40d70]  inverted_index.cpp:47
+        + 1 InvertedIndex::get_all_document_ids() const  (in search_engine_v0) + 152  [0x102f40dd4]  inverted_index.cpp:52
+        +   1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 316  [0x19f45be54]
+        +     1 std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib) + 120  [0x19f460530]
+        1 main  (in search_engine_v0) + 2136  [0x102f3d6e0]  main.cpp:120
+        + 1 __cxa_decrement_exception_refcount  (in libc++abi.dylib) + 116  [0x19f4fedc4]
+        +   1 std::runtime_error::~runtime_error()  (in libc++abi.dylib) + 164  [0x19f4fbf94]
+        +     1 std::runtime_error::~runtime_error() (.cold.1)  (in libc++abi.dylib) + 32  [0x19f500350]
+        +       1 std::__refstring_imp::(anonymous namespace)::compute_gcc_empty_string_storage()  (in libc++abi.dylib) + 28  [0x19f4fc1bc]
+        +         1 dyld4::APIs::dlopen(char const*, int)  (in dyld) + 128  [0x19f1dba40]
+        +           1 dyld4::APIs::dlopen_from(char const*, int, void*)  (in dyld) + 1136  [0x19f1dbf5c]
+        +             1 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const  (in dyld) + 944  [0x19f1e6d74]
+        +               1 dyld4::RuntimeLocks::withLoadersWriteLockAndProtectedStack<dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()>(dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'())::'lambda'()::operator()() const  (in dyld) + 192  [0x19f1e7350]
+        +                 1 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const  (in dyld) + 284  [0x19f1e74e0]
+        +                   1 dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&)  (in dyld) + 1272  [0x19f1bf510]
+        +                     1 dyld4::SyscallDelegate::realpath(char const*, char*) const  (in dyld) + 68  [0x19f1d0854]
+        +                       1 dyld3::open(char const*, int, int)  (in dyld) + 52  [0x19f1f276c]
+        +                         1 open_with_subsystem  (in dyld) + 60  [0x19f20dd7c]
+        +                           1 open  (in dyld) + 40  [0x19f1a2634]
+        +                             1 __open  (in dyld) + 8  [0x19f2169ec]
+        1 main  (in search_engine_v0) + 1128  [0x102f3d2f0]  main.cpp:95
+          1 execute_boolean_query(std::basic_string<char> const&, InvertedIndex&)  (in search_engine_v0) + 56  [0x102f43440]  query_engine.cpp:15
+            1 QueryParser::parse()  (in search_engine_v0) + 48  [0x102f42bb8]  query_parser.cpp:14
+              1 QueryParser::parse_or_expression()  (in search_engine_v0) + 32  [0x102f42c98]  query_parser.cpp:25
+                1 QueryParser::parse_and_expression()  (in search_engine_v0) + 0  [0x102f42dac]  query_parser.cpp:43
+
+Total number in stack (recursive counted multiple, when >=5):
+        10       std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 388  [0x19f45be9c]
+        5       std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, int*, false>(int*, int*, std::ranges::less, std::iterator_traits<int*>::difference_type, bool)  (in libc++.1.dylib) + 316  [0x19f45be54]
+        5       std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib) + 0  [0x19f4604b8]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __read_nocancel  (in libsystem_kernel.dylib)        24082
+        std::__hash_table<std::__hash_value_type<int, double>>::__emplace_unique_key_args<int, std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<>>(int const&, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)  (in search_engine_v0)        1067
+        log  (in libsystem_m.dylib)        470
+        TfidfScorer::search(std::vector<std::basic_string<char>> const&, unsigned long, std::vector<int> const*)  (in search_engine_v0)        74
+        InvertedIndex::get_all_document_ids() const  (in search_engine_v0)        30
+        DYLD-STUB$$log  (in search_engine_v0)        29
+        tiny_free_no_lock  (in libsystem_malloc.dylib)        7
+        std::__partition_with_equals_on_right[abi:ne190102]<std::_ClassicAlgPolicy, int*, std::ranges::less>(int*, int*, std::ranges::less)  (in libc++.1.dylib)        6
+
+Binary Images:
+       0x102f3c000 -        0x102fabd1b +search_engine_v0 (0) <186DF4C4-ADAF-3D82-BAB9-A51DCBBD1B5A> /Users/*/Desktop/*/search_engine_v0
+       0x19f14c000 -        0x19f19f893  libobjc.A.dylib (940.4) <4966864D-C147-33D3-BB18-1E3979590B6D> /usr/lib/libobjc.A.dylib
+       0x19f1a0000 -        0x19f23b4cf  dyld (1.0.0 - 1285.19) <9CF0401A-A938-389E-A77D-9E9608076CCF> /usr/lib/dyld
+       0x19f23c000 -        0x19f23f168  libsystem_blocks.dylib (96) <4740F383-F4C0-328E-8753-41E8982EC94A> /usr/lib/system/libsystem_blocks.dylib
+       0x19f240000 -        0x19f28a8ff  libxpc.dylib (2894.121.3) <3B8AE373-80D2-36A4-A628-0CF6CF083703> /usr/lib/system/libxpc.dylib
+       0x19f28b000 -        0x19f2a67ff  libsystem_trace.dylib (1643.120.5) <C8ED43C4-C077-34E9-AB26-F34231C895BE> /usr/lib/system/libsystem_trace.dylib
+       0x19f2a7000 -        0x19f3454b7  libcorecrypto.dylib (1736.120.5) <7EFCF3FE-36A2-3423-BA6A-CD23D0697006> /usr/lib/system/libcorecrypto.dylib
+       0x19f346000 -        0x19f38cfef  libsystem_malloc.dylib (715.120.13) <E2C4CBE4-6195-3328-B87C-2DFA4A6AD039> /usr/lib/system/libsystem_malloc.dylib
+       0x19f38d000 -        0x19f3d373f  libdispatch.dylib (1521.120.4) <8BF83CDA-8DB1-3D46-94B0-D811BD77E078> /usr/lib/system/libdispatch.dylib
+       0x19f3d4000 -        0x19f3d6d1b  libsystem_featureflags.dylib (97) <05344457-BD89-3B9D-89E2-5A6B3DE3F8B0> /usr/lib/system/libsystem_featureflags.dylib
+       0x19f3d7000 -        0x19f45846f  libsystem_c.dylib (1698.100.8) <F4529D5E-24F3-3BBB-BD3C-984856875FC8> /usr/lib/system/libsystem_c.dylib
+       0x19f459000 -        0x19f4e5ff7  libc++.1.dylib (1900.180) <875203A1-087B-33A6-93A5-928BB7E9114C> /usr/lib/libc++.1.dylib
+       0x19f4e6000 -        0x19f503fff  libc++abi.dylib (1900.180) <4DB4AC5C-E091-3A2E-A149-B7955B8AF852> /usr/lib/libc++abi.dylib
+       0x19f504000 -        0x19f53f653  libsystem_kernel.dylib (11417.121.6) <60485B6F-67E5-38C1-AEC9-EFD6031FF166> /usr/lib/system/libsystem_kernel.dylib
+       0x19f540000 -        0x19f54ca47  libsystem_pthread.dylib (536) <647B91FC-96D3-3BBB-AF08-970DF45257C8> /usr/lib/system/libsystem_pthread.dylib
+       0x19f54d000 -        0x19f57cba3  libdyld.dylib (1285.19) <C62596FE-63C5-3502-BBD1-14147A7CA921> /usr/lib/system/libdyld.dylib
+       0x19f57d000 -        0x19f584b4f  libsystem_platform.dylib (349) <519F3220-7499-334A-96D6-CCF3DC28F986> /usr/lib/system/libsystem_platform.dylib
+       0x19f585000 -        0x19f5b46f7  libsystem_info.dylib (597) <33D79A98-6726-3AE0-8D55-4EDD853ABC71> /usr/lib/system/libsystem_info.dylib
+       0x1a304e000 -        0x1a3058387  libsystem_darwin.dylib (1698.100.8) <106CE5FD-0965-3702-ADE3-B5641ACE0234> /usr/lib/system/libsystem_darwin.dylib
+       0x1a34b0000 -        0x1a34c1feb  libsystem_notify.dylib (342) <45949DA9-086F-3E8C-9C8F-25B76BE65AEF> /usr/lib/system/libsystem_notify.dylib
+       0x1a54b5000 -        0x1a54cfe8f  libsystem_networkextension.dylib (2063.120.19) <F8BFD14F-1B36-3492-8DD3-7300D44A13CC> /usr/lib/system/libsystem_networkextension.dylib
+       0x1a554c000 -        0x1a5563fdb  libsystem_asl.dylib (402) <D6F3BCA9-3E5E-39BF-AB7B-EB88587ADC57> /usr/lib/system/libsystem_asl.dylib
+       0x1a70a6000 -        0x1a70ae3a7  libsystem_symptoms.dylib (2022.120.2) <E19D8302-3CFC-3767-99BB-C1B2930163E7> /usr/lib/system/libsystem_symptoms.dylib
+       0x1aa8e3000 -        0x1aa91338f  libsystem_containermanager.dylib (689.100.6) <12FA61D3-0D2D-3205-B55D-D84717CC2817> /usr/lib/system/libsystem_containermanager.dylib
+       0x1abb48000 -        0x1abb4c5df  libsystem_configuration.dylib (1351.120.3) <A9CC0F35-6BB6-3E73-8496-8F14D7AC6F24> /usr/lib/system/libsystem_configuration.dylib
+       0x1abb4d000 -        0x1abb5347f  libsystem_sandbox.dylib (2401.121.3) <99E69314-53F0-3D91-A3C0-CF0DA7BAE494> /usr/lib/system/libsystem_sandbox.dylib
+       0x1acb54000 -        0x1acb56fe3  libquarantine.dylib (181.120.2) <EC0732A5-DAEE-37B9-B705-F6BF5AC6DA24> /usr/lib/system/libquarantine.dylib
+       0x1ad264000 -        0x1ad26a7a3  libsystem_coreservices.dylib (178) <4A9BA38A-4D47-3713-A839-DA773D8A8B54> /usr/lib/system/libsystem_coreservices.dylib
+       0x1ad6e2000 -        0x1ad71f2b7  libsystem_m.dylib (3291.100.4) <F3A77909-62A9-3E86-9C40-4F0DE713F490> /usr/lib/system/libsystem_m.dylib
+       0x1ad721000 -        0x1ad7244e7  libmacho.dylib (1024.3) <4EAD3AF2-CDB9-376A-9A67-6F0037E60D1D> /usr/lib/system/libmacho.dylib
+       0x1ad73e000 -        0x1ad74b5ef  libcommonCrypto.dylib (600035) <A40B703D-F173-391D-9AC6-910F78158DA5> /usr/lib/system/libcommonCrypto.dylib
+       0x1ad74c000 -        0x1ad755ad7  libunwind.dylib (1900.125) <0E7B8D5B-31BA-3BE8-BF25-E10666EDE277> /usr/lib/system/libunwind.dylib
+       0x1ad75e000 -        0x1ad7685bf  libcopyfile.dylib (221.121.1) <46F69CD7-7F96-371B-8296-568D482A6411> /usr/lib/system/libcopyfile.dylib
+       0x1ad769000 -        0x1ad76c98f  libcompiler_rt.dylib (103.3) <AF97F2CC-03A4-31F0-8C72-587BEFB97632> /usr/lib/system/libcompiler_rt.dylib
+       0x1ad76d000 -        0x1ad771a1b  libsystem_collections.dylib (1698.100.8) <03421A5A-565F-39F2-B27E-15EBB24AF62D> /usr/lib/system/libsystem_collections.dylib
+       0x1ad772000 -        0x1ad7752c7  libsystem_secinit.dylib (153.100.10) <9EAF2187-33C8-3FFD-8B01-6EB7C76891EB> /usr/lib/system/libsystem_secinit.dylib
+       0x1ad776000 -        0x1ad778b6f  libremovefile.dylib (81) <DB9BEFA1-2FB7-3082-8733-97D3322278AA> /usr/lib/system/libremovefile.dylib
+       0x1ad779000 -        0x1ad779f27  libkeymgr.dylib (31) <0C24AE24-7B28-3C0A-A6F9-42B21C3D4408> /usr/lib/system/libkeymgr.dylib
+       0x1ad77a000 -        0x1ad782d57  libsystem_dnssd.dylib (2600.120.12) <82C69999-6EDE-35A7-A08E-79714AA45517> /usr/lib/system/libsystem_dnssd.dylib
+       0x1ad783000 -        0x1ad7880b3  libcache.dylib (95) <ACCBADB6-3349-3020-9E59-BED2AA2DB0B1> /usr/lib/system/libcache.dylib
+       0x1ad789000 -        0x1ad78aca3  libSystem.B.dylib (1351) <F7E5BDDC-FB12-33EF-921F-C93FEF0D41D7> /usr/lib/libSystem.B.dylib
+       0x2871dd000 -        0x2871e4109  libRosetta.dylib (349) <EEB10206-44AA-3304-B4BA-1EE3D29854AF> /usr/lib/libRosetta.dylib
+       0x288605000 -        0x288608deb  libsystem_darwindirectory.dylib (122) <135AA8DB-7980-3926-836B-62CB50A06836> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x288609000 -        0x288610523  libsystem_eligibility.dylib (181.120.32) <8D8AD9B1-529A-3879-AC11-B670974F0C18> /usr/lib/system/libsystem_eligibility.dylib
+       0x288611000 -        0x2886166c5  libsystem_sanitizers.dylib (19) <2C6BF94B-EB62-3C05-AC78-55FD05EEA166> /usr/lib/system/libsystem_sanitizers.dylib

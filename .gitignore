@@ -1,5 +1,6 @@
 # Build files
 build/
+./build-release/
 cmake-build-*/
 
 # Cache
@@ -13,3 +14,5 @@ cmake-build-*/
 
 # wiki
 ./wiki.jsonl
+
+/build-release/

@@ -1,0 +1,5 @@
+if(EXISTS "/Users/marwa/Desktop/Marz ⋆˚꩜｡/search_engine_v0/build-release/search_engine_tests-b12d07c_tests.cmake")
+  include("/Users/marwa/Desktop/Marz ⋆˚꩜｡/search_engine_v0/build-release/search_engine_tests-b12d07c_tests.cmake")
+else()
+  add_test(search_engine_tests_NOT_BUILT-b12d07c search_engine_tests_NOT_BUILT-b12d07c)
+endif()

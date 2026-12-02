@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/marwa/Desktop/Marz \u22c6\u02da\uaa5c\uff61/search_engine_v0/build-release/cmake_install.cmake",
+		"/Users/marwa/Desktop/Marz \u22c6\u02da\uaa5c\uff61/search_engine_v0/build-release/_deps/rapidcheck-build/cmake_install.cmake",
+		"/Users/marwa/Desktop/Marz \u22c6\u02da\uaa5c\uff61/search_engine_v0/build-release/_deps/rapidcheck-build/ext/cmake_install.cmake",
+		"/Users/marwa/Desktop/Marz \u22c6\u02da\uaa5c\uff61/search_engine_v0/build-release/_deps/rapidcheck-build/extras/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
