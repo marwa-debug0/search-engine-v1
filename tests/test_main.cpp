@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <stdexcept>
 #include <catch2/catch_approx.hpp>
+#include <cmath>
 
 #include "search_engine/document.hpp"
 #include "search_engine/posting_list.hpp"
