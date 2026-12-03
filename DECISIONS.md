@@ -248,3 +248,43 @@ This prevents invalid manually constructed ASTs from causing undefined behavior 
 - Document norms are currently recalculated for every search. Caching them is a potential future optimization.
 - The initial profile included substantial terminal-input waiting time, so its observations are preliminary.
 - No optimization was applied during this task.
+
+## BM25 Ranking
+
+**Decision:** Implement BM25 as a separate ranking component (`BM25Scorer`) alongside the existing TF-IDF scorer.
+
+### Formula
+
+The implementation uses the positive IDF variant:
+
+\[
+IDF(t)=\ln\left(1+\frac{N-df(t)+0.5}{df(t)+0.5}\right)
+\]
+
+The BM25 score uses configurable `k1` and `b` parameters.
+
+### Parameter defaults
+
+- `k1 = 1.5`: controls term-frequency saturation.
+- `b = 0.75`: controls document-length normalization.
+
+Both parameters are configurable. `k1` must be positive and finite; `b` must be finite and within `[0, 1]`.
+
+### Document-length statistics
+
+Document lengths are calculated from the tokens produced by the existing text preprocessing pipeline. The inverted index stores each document's length and maintains the total document length to calculate the collection average.
+
+### Query-term frequency
+
+Repeated query terms are not given additional weight. Each unique processed query term contributes once to the BM25 score. This is appropriate for the short-query retrieval setup.
+
+### Integration
+
+- BM25 is implemented independently from TF-IDF.
+- Both scorers share the `SearchResult` structure.
+- BM25 supports optional candidate-document filtering, allowing it to work with Boolean query execution.
+- Results are ordered by descending score, with ascending document ID as the tie-breaker.
+
+### Testing
+
+Tests validate the BM25 formula, parameter constraints, document-length normalization, candidate filtering, top-k behavior, empty inputs, and deterministic tie-breaking.

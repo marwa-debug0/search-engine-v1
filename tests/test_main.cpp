@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <stdexcept>
+#include <catch2/catch_approx.hpp>
 
 #include "search_engine/document.hpp"
 #include "search_engine/posting_list.hpp"
@@ -16,6 +17,7 @@
 #include "search_engine/boolean_query_executor.hpp"
 #include "search_engine/query_engine.hpp"
 #include "search_engine/tfidf_scorer.hpp"
+#include "search_engine/bm25_scorer.hpp"
 
 
 
@@ -324,6 +326,53 @@ TEST_CASE("Stopword returns empty results") {
     REQUIRE(
         index.get_document_ids_for_term("the").empty()
     );
+}
+
+TEST_CASE("InvertedIndex stores document lengths") {
+    InvertedIndex index;
+
+    index.add_document({1, "First", "cat dog cat"});
+    index.add_document({2, "Second", "computer science"});
+
+    REQUIRE(index.get_document_length(1) == 3);
+    REQUIRE(index.get_document_length(2) == 2);
+}
+
+TEST_CASE("InvertedIndex calculates average document length") {
+    InvertedIndex index;
+
+    index.add_document({1, "First", "cat dog cat"});
+    index.add_document({2, "Second", "computer science"});
+    index.add_document({3, "Third", "music theory"});
+
+    REQUIRE(index.get_average_document_length() == Catch::Approx(7.0 / 3.0));
+}
+
+TEST_CASE("InvertedIndex returns zero average length when empty") {
+    InvertedIndex index;
+
+    REQUIRE(index.get_average_document_length() == 0.0);
+}
+
+TEST_CASE("InvertedIndex throws for unknown document length") {
+    InvertedIndex index;
+
+    REQUIRE_THROWS_AS(
+        index.get_document_length(999),
+        std::out_of_range
+    );
+}
+
+TEST_CASE("InvertedIndex counts zero-length documents") {
+    PreprocessingConfig config;
+    InvertedIndex index(config);
+
+    index.add_document({1, "First", "the and is"});
+    index.add_document({2, "Second", "computer science"});
+
+    REQUIRE(index.get_document_length(1) == 0);
+    REQUIRE(index.get_document_length(2) == 2);
+    REQUIRE(index.get_average_document_length() == 1.0);
 }
 
 
@@ -794,4 +843,92 @@ TEST_CASE("TF-IDF respects top-k limit") {
     auto results = scorer.search(query, 2);
 
     REQUIRE(results.size() == 2);
+}
+
+// BM25 tests
+TEST_CASE("BM25 ranks shorter documents higher when term frequency is equal") {
+    InvertedIndex index;
+    index.add_document({1, "Short", "computer", ""});
+    index.add_document({2, "Long", "computer science science science", ""});
+
+    BM25Scorer scorer(index, 1.5, 0.75);
+    const auto results = scorer.search({"comput"}, 10);
+
+    REQUIRE(results.size() == 2);
+    CHECK(results[0].document_id == 1);
+    CHECK(results[1].document_id == 2);
+}
+
+TEST_CASE("BM25 disables length normalization when b is zero") {
+    InvertedIndex index;
+    index.add_document({1, "Short", "computer", ""});
+    index.add_document({2, "Long", "computer science science science", ""});
+
+    BM25Scorer scorer(index, 1.5, 0.0);
+    const auto results = scorer.search({"comput"}, 10);
+
+    REQUIRE(results.size() == 2);
+    CHECK(results[0].score == Catch::Approx(results[1].score));
+}
+TEST_CASE("BM25 respects candidate document IDs") {
+    InvertedIndex index;
+    index.add_document({1, "First", "computer science", ""});
+    index.add_document({2, "Second", "computer theory", ""});
+
+    BM25Scorer scorer(index);
+    const std::vector<int> candidates = {2};
+    const auto results = scorer.search({"comput"}, 10, &candidates);
+
+    REQUIRE(results.size() == 1);
+    CHECK(results[0].document_id == 2);
+}
+TEST_CASE("BM25 respects top-k") {
+    InvertedIndex index;
+    index.add_document({1, "First", "computer science", ""});
+    index.add_document({2, "Second", "computer theory", ""});
+    index.add_document({3, "Third", "computer systems", ""});
+
+    BM25Scorer scorer(index);
+    const auto results = scorer.search({"comput"}, 1);
+
+    CHECK(results.size() == 1);
+}
+TEST_CASE("BM25 returns no results for empty queries or indexes") {
+    InvertedIndex index;
+    BM25Scorer scorer(index);
+
+    CHECK(scorer.search({"comput"}, 10).empty());
+    CHECK(scorer.search({}, 10).empty());
+
+    index.add_document({1, "First", "computer science", ""});
+    CHECK(scorer.search({}, 10).empty());
+}
+TEST_CASE("BM25 rejects invalid k1 values") {
+    InvertedIndex index;
+
+    CHECK_THROWS_AS(BM25Scorer(index, 0.0, 0.75), std::invalid_argument);
+    CHECK_THROWS_AS(BM25Scorer(index, -1.0, 0.75), std::invalid_argument);
+    CHECK_THROWS_AS(BM25Scorer(index, INFINITY, 0.75), std::invalid_argument);
+    CHECK_THROWS_AS(BM25Scorer(index, NAN, 0.75), std::invalid_argument);
+}
+TEST_CASE("BM25 rejects invalid b values") {
+    InvertedIndex index;
+
+    CHECK_THROWS_AS(BM25Scorer(index, 1.5, -0.1), std::invalid_argument);
+    CHECK_THROWS_AS(BM25Scorer(index, 1.5, 1.1), std::invalid_argument);
+    CHECK_THROWS_AS(BM25Scorer(index, 1.5, INFINITY), std::invalid_argument);
+    CHECK_THROWS_AS(BM25Scorer(index, 1.5, NAN), std::invalid_argument);
+}
+TEST_CASE("BM25 breaks score ties by ascending document ID") {
+    InvertedIndex index;
+    index.add_document({5, "First", "computer science", ""});
+    index.add_document({2, "Second", "computer theory", ""});
+
+    BM25Scorer scorer(index);
+    const auto results = scorer.search({"comput"}, 10);
+
+    REQUIRE(results.size() == 2);
+    CHECK(results[0].document_id == 2);
+    CHECK(results[1].document_id == 5);
+    CHECK(results[0].score == Catch::Approx(results[1].score));
 }

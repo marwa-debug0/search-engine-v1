@@ -14,6 +14,8 @@ void InvertedIndex::add_document(const Document &document) {
 
     std::vector<std::string> tokens = text_processor_.process(document.content);
 
+    const std::size_t document_length = tokens.size();
+
     std::unordered_map<std::string, int> term_frequencies;
 
     for (const std::string &token : tokens) {
@@ -21,21 +23,23 @@ void InvertedIndex::add_document(const Document &document) {
     }
 
     for (const auto &[term, frequency] : term_frequencies) {
-    auto &postings = index_[term];
+        auto &postings = index_[term];
 
-    auto position = std::lower_bound(
-        postings.begin(),
-        postings.end(),
-        document.id,
-        [](const Posting &posting, int id) {
-            return posting.document_id < id;
-        }
-    );
+        auto position = std::lower_bound(
+            postings.begin(),
+            postings.end(),
+            document.id,
+            [](const Posting &posting, int id) {
+                return posting.document_id < id;
+            }
+        );
 
-    postings.insert(position, {document.id, frequency});
-}
+        postings.insert(position, {document.id, frequency});
+    }
 
     document_ids_.insert(document.id);
+    document_lengths_[document.id] = document_length;
+    total_document_length_ += document_length;
 }
 
 const Index &InvertedIndex::get_index() const {
@@ -92,4 +96,17 @@ const PostingList &InvertedIndex::get_postings_for_processed_term(
     }
 
     return it->second;
+}
+
+std::size_t InvertedIndex::get_document_length(int document_id) const {
+    return document_lengths_.at(document_id);
+}
+
+double InvertedIndex::get_average_document_length() const {
+    if (document_ids_.empty()) {
+        return 0.0;
+    }
+
+    return static_cast<double>(total_document_length_) /
+           document_ids_.size();
 }

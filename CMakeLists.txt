@@ -18,12 +18,13 @@ add_executable(search_engine_v0 engine/src/main.cpp
     engine/src/query_engine.cpp
     engine/src/tfidf_scorer.cpp
     engine/src/jsonl_loader.cpp
+    engine/src/bm25_scorer.cpp
 )
 
 
 find_package(Catch2 3 REQUIRED)
 add_executable(search_engine_tests
-    #tests/test_main.cpp
+    tests/test_main.cpp
     tests/test_properties.cpp
     tests/test_jsonl_loader.cpp
     engine/src/tokenizer.cpp
@@ -38,6 +39,8 @@ add_executable(search_engine_tests
     engine/src/query_engine.cpp
     engine/src/tfidf_scorer.cpp
     engine/src/jsonl_loader.cpp
+    engine/src/bm25_scorer.cpp
+
 )
 
 find_path(SNOWBALL_INCLUDE_DIR

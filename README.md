@@ -117,3 +117,24 @@ Existing example-based tests are retained to verify specific expected behaviors 
 - Interactive command-line search interface
 - Combined Boolean filtering and TF-IDF ranking
 - Search results displaying document titles, URLs, and relevance scores
+
+### BM25 Ranking
+
+The search engine supports BM25 (Best Matching 25) ranking alongside TF-IDF.
+
+Implemented features:
+- Configurable BM25 parameters (`k1` and `b`).
+- Positive inverse document frequency (IDF).
+- Document-length statistics maintained by the inverted index.
+- Average document-length normalization.
+- Candidate-document filtering, allowing BM25 to rank Boolean query results.
+- Top-k result retrieval.
+- Deterministic ranking: descending score, with ascending document ID for ties.
+
+Default parameters:
+- `k1 = 1.5`
+- `b = 0.75`
+
+BM25 receives preprocessed query terms, following the same preprocessing pipeline used by the inverted index.
+
+Unit tests cover formula correctness, length normalization, parameter validation, candidate filtering, top-k behavior, empty queries, and deterministic tie-breaking.
