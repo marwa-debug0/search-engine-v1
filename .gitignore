@@ -16,3 +16,8 @@ cmake-build-*/
 ./wiki.jsonl
 
 /build-release/
+
+# Python evaluation
+evaluation/.venv/
+__pycache__/
+.pytest_cache/
