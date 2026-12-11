@@ -304,3 +304,13 @@ Tests validate the BM25 formula, parameter constraints, document-length normaliz
 - Keeps the evaluation process independent of the C++ search engine.
 
 BM25 scores determine ranking order, while qrels provide relevance labels. The evaluator matches results by query and document IDs; it does not treat BM25 scores as relevance judgments.
+
+
+
+## T2.4 — Validate Evaluation Metrics
+
+**Decision:** Validate our custom Python metrics against the `ranx` library.
+
+**Result:** All four metrics matched after aligning the nDCG gain convention.
+
+**Rationale:** Independent validation increases confidence in the correctness of our evaluation harness.

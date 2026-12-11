@@ -178,3 +178,18 @@ python evaluation/evaluate.py \
     --qrels evaluation/sample_data/qrels.txt \
     --run evaluation/sample_data/run.txt
 ```
+
+
+### Metric Validation
+
+Our custom evaluation metrics were validated against the `ranx` Information Retrieval library.
+
+We compared:
+- Precision@10
+- Recall@100
+- MRR
+- nDCG@10 (using the exponential-gain/Burges variant)
+
+All four metrics produced matching results on the sample TREC dataset.
+
+This provides an independent check of our metric implementations.
