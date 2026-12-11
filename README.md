@@ -193,3 +193,39 @@ We compared:
 All four metrics produced matching results on the sample TREC dataset.
 
 This provides an independent check of our metric implementations.
+
+
+
+## BEIR Benchmark Datasets
+
+We use two BEIR datasets to evaluate our BM25 implementation:
+
+| Dataset | Documents | Domain |
+|---|---:|---|
+| SciFact | 5,183 | Scientific fact checking |
+| NFCorpus | 3,633 | Nutrition and biomedical information |
+
+### Dataset Preparation
+
+The original BEIR files are preserved under `datasets/`.
+
+A Python preparation script (`evaluation/prepare_beir.py`) converts them into formats compatible with our search engine and evaluation pipeline.
+
+The script:
+- Converts BEIR string document IDs into integer IDs.
+- Saves the original-to-integer ID mapping.
+- Converts corpus documents into our engine's JSONL format.
+- Preserves query IDs and query text.
+- Converts BEIR qrels into standard four-column TREC format.
+- Supports all available relevance splits.
+
+Original benchmark files are not modified. Prepared datasets are stored under `datasets/processed/`.
+
+### Preparing a Dataset
+
+```bash
+python evaluation/prepare_beir.py --dataset scifact
+python evaluation/prepare_beir.py --dataset nfcorpus
+```
+
+Automated tests verify document conversion, ID mapping, query conversion, qrels conversion, and invalid document references.

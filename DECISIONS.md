@@ -314,3 +314,24 @@ BM25 scores determine ranking order, while qrels provide relevance labels. The e
 **Result:** All four metrics matched after aligning the nDCG gain convention.
 
 **Rationale:** Independent validation increases confidence in the correctness of our evaluation harness.
+
+
+
+## T2.5 — BEIR Dataset Preparation
+
+**Decision:** Use SciFact and NFCorpus as benchmark datasets and prepare them through a separate Python adapter.
+
+**Dataset characteristics:**
+- SciFact: 5,183 documents.
+- NFCorpus: 3,633 documents.
+
+**Implementation:**
+- Convert string document IDs into integer IDs for compatibility with the C++ engine.
+- Preserve original IDs through a mapping file.
+- Convert corpus and query JSONL files into the engine's expected format.
+- Convert BEIR qrels into standard TREC format.
+- Preserve the original datasets and all available relevance splits.
+
+**Validation:** Document counts, ID uniqueness, qrels references, and automated conversion tests passed.
+
+**Rationale:** Keep the C++ engine independent of benchmark-specific formats and reuse the existing TREC evaluation pipeline.

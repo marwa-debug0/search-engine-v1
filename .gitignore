@@ -22,3 +22,6 @@ evaluation/.venv/
 __pycache__/
 .pytest_cache/
 .pytest_cache/
+
+# Benchmark datasets
+datasets/
