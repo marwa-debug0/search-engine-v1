@@ -288,3 +288,19 @@ Repeated query terms are not given additional weight. Each unique processed quer
 ### Testing
 
 Tests validate the BM25 formula, parameter constraints, document-length normalization, candidate filtering, top-k behavior, empty inputs, and deterministic tie-breaking.
+
+
+
+## T2.3 — Python Evaluation Harness
+
+**Decision:** Implement a standalone Python evaluation harness using TREC-format qrels and run files.
+
+**Metrics:** Precision@10, Recall@100, MRR, and nDCG@10.
+
+**Rationale:**
+- Separates retrieval from evaluation.
+- Uses independent benchmark relevance judgments.
+- Supports comparison with established IR evaluation libraries.
+- Keeps the evaluation process independent of the C++ search engine.
+
+BM25 scores determine ranking order, while qrels provide relevance labels. The evaluator matches results by query and document IDs; it does not treat BM25 scores as relevance judgments.

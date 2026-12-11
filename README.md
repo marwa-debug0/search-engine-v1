@@ -138,3 +138,43 @@ Default parameters:
 BM25 receives preprocessed query terms, following the same preprocessing pipeline used by the inverted index.
 
 Unit tests cover formula correctness, length normalization, parameter validation, candidate filtering, top-k behavior, empty queries, and deterministic tie-breaking.
+
+
+## Evaluation Harness
+
+The Python evaluation harness measures the quality of the search engine's rankings using standard Information Retrieval metrics:
+
+- **Precision@10:** Proportion of the top 10 retrieved documents that are relevant.
+- **Recall@100:** Proportion of all relevant documents retrieved within the top 100.
+- **MRR:** Measures how highly the first relevant document is ranked.
+- **nDCG@10:** Measures ranking quality while accounting for graded relevance.
+
+### TREC Evaluation Format
+
+The harness uses two files:
+
+- **Qrels:** Independent relevance judgments supplied by the benchmark dataset. Each entry associates a query and document with a relevance score.
+- **Run file:** The search engine's ranked results, containing query ID, document ID, rank, BM25 score, and run tag.
+
+BM25 scores determine the retrieval order. The qrels provide the independent relevance labels used to evaluate that order.
+
+The evaluator matches document IDs in the run file against the qrels:
+- Precision, recall, and MRR use binary relevance (relevance > 0).
+- nDCG uses the graded relevance scores.
+- BM25 scores are not relevance labels; they influence evaluation only through the ranking they produce.
+
+**Important:** Qrels must never be generated from BM25 results. Doing so would make evaluation circular. They must come independently from the benchmark's relevance judgments.
+
+### Running the Evaluation
+
+From the project root:
+
+```bash
+source evaluation/.venv/bin/activate
+
+PYTHONPATH=evaluation pytest evaluation/tests/ -v
+
+python evaluation/evaluate.py \
+    --qrels evaluation/sample_data/qrels.txt \
+    --run evaluation/sample_data/run.txt
+```
