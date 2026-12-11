@@ -25,3 +25,5 @@ __pycache__/
 
 # Benchmark datasets
 datasets/
+
+bm25_run_*.txt

@@ -335,3 +335,44 @@ BM25 scores determine ranking order, while qrels provide relevance labels. The e
 **Validation:** Document counts, ID uniqueness, qrels references, and automated conversion tests passed.
 
 **Rationale:** Keep the C++ engine independent of benchmark-specific formats and reuse the existing TREC evaluation pipeline.
+
+
+
+## T2.6 — BM25 Benchmarking
+
+**Decision:** Evaluate the BM25 implementation using the BEIR SciFact and NFCorpus datasets.
+
+**Implementation:**
+- Create a dedicated `bm25_benchmark` C++ executable.
+- Reuse the existing JSONL document loader and inverted index.
+- Apply the same text preprocessing pipeline to queries and documents.
+- Retrieve the top 100 documents for each query.
+- Export rankings using the six-column TREC run format.
+- Evaluate the generated runs against independent test qrels.
+
+**BM25 configuration:**
+- `k1 = 1.5`
+- `b = 0.75`
+
+**Evaluation metrics:**
+- Precision@10
+- Recall@100
+- MRR
+- nDCG@10
+
+**Results:**
+
+| Metric | SciFact | NFCorpus |
+|---|---:|---:|
+| Precision@10 | 0.0910 | 0.2331 |
+| Recall@100 | 0.9182 | 0.2446 |
+| MRR | 0.6461 | 0.5370 |
+| nDCG@10 | 0.6823 | 0.3247 |
+
+**Rationale:**
+- A separate executable keeps benchmark-specific execution independent of the interactive CLI.
+- TREC run files separate retrieval results from relevance judgments.
+- Test qrels provide independent ground truth for measuring retrieval quality.
+- The Python evaluation harness can be reused without modifying the C++ engine.
+
+**Detailed results and reproduction instructions:** `BENCHMARKS.md`.

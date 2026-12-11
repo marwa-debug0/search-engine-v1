@@ -229,3 +229,60 @@ python evaluation/prepare_beir.py --dataset nfcorpus
 ```
 
 Automated tests verify document conversion, ID mapping, query conversion, qrels conversion, and invalid document references.
+
+
+
+### Running the BM25 Benchmark
+
+A dedicated C++ executable, `bm25_benchmark`, evaluates BM25 on the prepared BEIR datasets.
+
+Build the project:
+
+```bash
+cmake --build build -j4
+```
+
+Generate the SciFact run:
+
+```bash
+./build/bm25_benchmark \
+    datasets/processed/scifact/corpus.jsonl \
+    datasets/processed/scifact/queries.jsonl
+
+mv bm25_run.txt bm25_run_scifact.txt
+```
+
+Generate the NFCorpus run:
+
+```bash
+./build/bm25_benchmark \
+    datasets/processed/nfcorpus/corpus.jsonl \
+    datasets/processed/nfcorpus/queries.jsonl
+
+mv bm25_run.txt bm25_run_nfcorpus.txt
+```
+
+Evaluate the results against the test relevance judgments:
+
+```bash
+python evaluation/evaluate.py \
+    --qrels datasets/processed/scifact/qrels_test.txt \
+    --run bm25_run_scifact.txt
+
+python evaluation/evaluate.py \
+    --qrels datasets/processed/nfcorpus/qrels_test.txt \
+    --run bm25_run_nfcorpus.txt
+```
+
+### Benchmark Results
+
+The BM25 implementation was evaluated using the test splits of SciFact and NFCorpus.
+
+| Metric | SciFact | NFCorpus |
+|---|---:|---:|
+| Precision@10 | 0.0910 | 0.2331 |
+| Recall@100 | 0.9182 | 0.2446 |
+| MRR | 0.6461 | 0.5370 |
+| nDCG@10 | 0.6823 | 0.3247 |
+
+For the experimental setup, metric definitions, and detailed discussion, see [BENCHMARKS.md](BENCHMARKS.md).

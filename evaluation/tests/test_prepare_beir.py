@@ -57,9 +57,9 @@ def test_prepare_beir_dataset(tmp_path, monkeypatch):
         documents = [json.loads(line) for line in f]
 
     assert len(documents) == 2
-    assert documents[0]["id"] == 1
+    assert documents[0]["id"] == "1"
     assert documents[0]["title"] == "First document"
-    assert documents[1]["id"] == 2
+    assert documents[1]["id"] == "2"
     assert documents[1]["title"] == ""
 
     # Check original ID mapping.

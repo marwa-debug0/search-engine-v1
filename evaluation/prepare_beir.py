@@ -32,7 +32,7 @@ def prepare_dataset(dataset_name):
             metadata = doc.get("metadata", {})
 
             converted = {
-                "id": new_id,
+                "id": str(new_id),  # Match the C++ JSONL loader's expected format.
                 "title": doc.get("title", ""),
                 "url": metadata.get("url", ""),
                 "text": doc.get("text", "")
